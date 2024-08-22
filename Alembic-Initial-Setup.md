@@ -25,21 +25,23 @@ Run the following command in the terminal
    > ```
 
 3. **alembic/env.py**
-   - Import the `BaseDB` model from `db_models.py` and set it as the target metadata. The `env.py` file will have a `target_metadata` variable that you can use.
+   
+   Import the `BaseDB` model from `db_models.py` and set it as the target metadata. The `env.py` file will have a `target_metadata` variable that you can use.
    > ```python
    > from app.database.db_models import BaseDB
    > target_metadata = BaseDB.metadata
    > ```
 
-4. **docker-compose.yml** and **docker-[project name]-swarm.yml**
-   - Add an alembic variable to the `environment` section of both Docker compose files.
+4. **docker-compose.yml**
+   
+   Add an alembic variable to the `environment` section of the Docker compose files.
    > ```yaml
    > environment:
    >   # existing variables
    >   ALEMBIC_INI_FILE: "alembic.ini"
    > ```
 
-5. **Docker/Dockerfile.[app_name]** and **Docker/Dockerfile.[app_name]_swarm**
+5. **Docker/Dockerfile.[app_name]**
    
    The following commands either need to be added or updated:
    - Add `alembic` to apt-get command,
@@ -56,9 +58,9 @@ Run the following command in the terminal
      > COPY ./alembic/ /app/alembic
      > ```
 
-6. **Docker/entrypoint_localhost.sh** and **Docker/entrypoint_swarm.sh**
+6. **Docker/entrypoint_localhost.sh**
 
-   Confirm that the following code is present in both `entrypoint.sh` files. If not present, add the code above the final app startup command at the end of the file.
+   Confirm that the following code is present in the `entrypoint` file. If not present, add the code above the final app startup command at the end of the file.
    > ```shell
    > if [ -f "${ALEMBIC_INI_FILE}" ]; then
    >   echo "Alembic config file '${ALEMBIC_INI_FILE}' exists, getting alembic ready..."
@@ -83,7 +85,7 @@ Run the following command in the terminal
 
 7. **run.sh** and **debug.sh**
    
-   Ensure that both these scripts include the following code that is used to check for existing migrations and create a new one if none are found:
+   Ensure that both these scripts include the following code that is used to check for existing migrations and creates a new one if none are found:
    > ```shell
    > echo "Starting db container..."
    > docker-compose up --build -d project_db
