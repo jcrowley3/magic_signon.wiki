@@ -63,7 +63,8 @@ Run the following command in the terminal
    > if [ -f "${ALEMBIC_INI_FILE}" ]; then
    >   echo "Alembic config file '${ALEMBIC_INI_FILE}' exists, getting alembic ready..."
    > 
-   >   export CONN="sqlalchemy.url = mysql+pymysql\:\/\/${MYSQL_USER}\:${MYSQL_PASSWORD}\@${MYSQL_HOSTNAME}\:${MY
+   >   export CONN="sqlalchemy.url = \
+   >       postgresql\:\/\/${POSTGRES_USER}\:${POSTGRES_PASSWORD}\@${POSTGRES_HOSTNAME}\:${POSTGRES_PORT}\/${POSTGRES_DB}"
    > 
    >   # back up original ini file for good measure
    >   cp ${ALEMBIC_INI_FILE} "${ALEMBIC_INI_FILE}.bak"
