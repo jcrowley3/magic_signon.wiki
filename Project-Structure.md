@@ -1,5 +1,3 @@
-# Project Structure
-
 The `magic_signon` project is organized as follows:
 
 ```
