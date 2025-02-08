@@ -1,5 +1,3 @@
-# Alembic: Initial Setup
-
 ## Overview
 Alembic is a database migration tool for SQLAlchemy. It allows you to manage changes to your database schema, making it simpler to manage upgrades and rollbacks. In a FastAPI project, Alembic works in conjunction with SQLAlchemy models to handle schema changes programmatically.
 
