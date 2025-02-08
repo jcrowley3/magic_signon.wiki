@@ -1,5 +1,3 @@
-# Alembic DB Migrations
-
 ## Table of Content
 - [Alembic Docs](https://alembic.sqlalchemy.org/en/latest/tutorial.html)
 - [Alembic: Initial Setup (project wiki)](https://github.com/jcrowley3/magic_signon/wiki/Alembic-Initial-Setup)
